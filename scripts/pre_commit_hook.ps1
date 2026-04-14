@@ -9,19 +9,19 @@ $foundIssues = $false
 
 # Patterns to search for (common credential leaks)
 $secretPatterns = @(
-    @{ Pattern = 'password\s*[:=]\s*["''][^"'']{8,}["'']'; Name = "Hardcoded password" },
-    @{ Pattern = 'api[_-]?key\s*[:=]\s*["''][^"'']{8,}["'']'; Name = "Hardcoded API key" },
-    @{ Pattern = 'secret[_-]?key\s*[:=]\s*["''][^"'']{8,}["'']'; Name = "Hardcoded secret key" },
-    @{ Pattern = 'access[_-]?token\s*[:=]\s*["''][^"'']{8,}["'']'; Name = "Hardcoded access token" },
-    @{ Pattern = 'bearer\s+[A-Za-z0-9\._\-]{20,}'; Name = "Bearer token" },
+    @{ Pattern = 'password\s*[:=]'; Name = "Hardcoded password" },
+    @{ Pattern = 'api[_-]?key\s*[:=]'; Name = "Hardcoded API key" },
+    @{ Pattern = 'secret[_-]?key\s*[:=]'; Name = "Hardcoded secret key" },
+    @{ Pattern = 'access[_-]?token\s*[:=]'; Name = "Hardcoded access token" },
+    @{ Pattern = 'bearer\s+[A-Za-z0-9]{20,}'; Name = "Bearer token" },
     @{ Pattern = 'sk-[A-Za-z0-9]{20,}'; Name = "OpenAI-style API key" },
     @{ Pattern = 'AKIA[0-9A-Z]{16}'; Name = "AWS access key ID" },
     @{ Pattern = 'ASIA[0-9A-Z]{16}'; Name = "AWS session access key ID" },
     @{ Pattern = 'A3T[A-Z0-9]{16}'; Name = "AWS access key ID-like token" },
     @{ Pattern = 'ghp_[A-Za-z0-9_]{36}'; Name = "GitHub personal access token" },
-    @{ Pattern = 'xox[boprs]-[A-Za-z0-9\-]{10,}'; Name = "Slack token" },
-    @{ Pattern = 'ya29\.[A-Za-z0-9\-_]+'; Name = "Google OAuth token" },
-    @{ Pattern = '-----BEGIN (RSA |EC |DSA |OPENSSH )?PRIVATE KEY-----'; Name = "Private key file" }
+    @{ Pattern = 'xox[boprs]-[A-Za-z0-9]{10,}'; Name = "Slack token" },
+    @{ Pattern = 'ya29.[A-Za-z0-9]+'; Name = "Google OAuth token" },
+    @{ Pattern = '-----BEGIN.*PRIVATE KEY-----'; Name = "Private key file" }
 )
 
 # Files to scan (staged files only)

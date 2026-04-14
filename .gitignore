@@ -40,6 +40,10 @@ array_output.txt
 compile_output.txt
 test_output.txt
 
+# Project management files (local development)
+IMPLEMENTATION_PLAN.md
+task.md
+
 # ============================================
 # SECURITY: Credentials & Sensitive Data
 # ============================================
