@@ -1,5 +1,3 @@
 ﻿@echo off
-REM Axiom Pre-Commit Security Check
-REM Run this manually to test: scripts\install_pre_commit_hook.bat
-
-powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\pre_commit_hook.ps1"
+REM Axiom Pre-Commit Security Test
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0pre_commit_hook.ps1"
