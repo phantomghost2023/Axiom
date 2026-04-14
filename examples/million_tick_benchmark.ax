@@ -1,0 +1,24 @@
+// million_tick_benchmark.ax - Performance stress test for native execution
+// This benchmark tests raw computational speed with 1,000,000 state transitions
+
+global val counter: Int = 0
+global val sum: Int = 0
+
+system StressTest {
+    val count: Int = 0
+    val value: Int = 1
+    
+    rule step {
+        // Increment counter
+        next(count) = count + 1
+        
+        // Arithmetic stress: value = value * 3 + 7
+        next(value) = (value * 3) + 7
+        
+        // Update global counter
+        next(counter) = counter + 1
+        
+        // Accumulate: sum = sum + value
+        next(sum) = sum + value
+    }
+}

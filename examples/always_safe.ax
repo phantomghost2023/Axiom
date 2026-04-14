@@ -1,0 +1,10 @@
+system SafetyCounter {
+    val count = 0
+    rule step {
+        next(count) = count + 1
+    }
+    // Inductive Proof:
+    // Base: 0 >= 0 (True)
+    // Step: count >= 0 & count' = count + 1 => count' >= 0 (True)
+    always(count >= 0)
+}

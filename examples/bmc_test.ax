@@ -1,0 +1,8 @@
+system LivenessTest {
+    val progress = 0
+    rule step {
+        next(progress) = progress + 1
+    }
+    // Liveness Proof: BMC will check if this eventually holds true
+    eventually(progress >= 10)
+}

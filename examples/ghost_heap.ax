@@ -1,0 +1,8 @@
+system GhostPing {
+    rule step {
+        val p: *Float = new(42.0)
+        // Memory is allocated.
+        // We do absolutely nothing with it.
+        // The solver will detect this and ghost-write a free() here.
+    }
+}

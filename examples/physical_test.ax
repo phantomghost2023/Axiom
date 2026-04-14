@@ -1,0 +1,76 @@
+// physical_test.ax - Beta-3 Phase 3: Real-World FFI Binary Test
+//
+// This test demonstrates:
+// 1. Verified pointer safety at compile-time (Z3)
+// 2. Actual FFI calls to C implementation at runtime
+// 3. borrows/consumes semantics holding at the assembly level
+//
+// Expected output when run:
+//   [Axiom Hardware Trace]: 42.000000
+//   [Axiom Hardware Trace]: 42.000000
+//   [Axiom Hardware Trace]: Freeing buffer at 0x...
+//   [Axiom Hardware Trace]: 100.000000
+
+// ============================================================================
+// FFI Declarations with Ownership Contracts
+// ============================================================================
+
+// borrows: C can READ msg but cannot FREE it
+extern void std_io_print(msg: *Float) borrows(msg)
+
+// borrows: C can WRITE to buf, Axiom retains ownership
+extern Float std_io_readline(buf: *Float) borrows(buf) as len
+
+// borrows: C reads src and writes dst, no ownership transfer
+extern void std_mem_copy(src: *Float, dst: *Float) borrows(src), borrows(dst)
+
+// Returns new pointer owned by Axiom
+extern *Float std_mem_alloc(size: Float)
+
+// consumes: C takes ownership and MUST free the buffer
+extern void std_mem_free(buf: *Float) consumes(buf)
+
+// Pure function - no pointers
+extern Float std_math_sqrt(x: Float)
+
+// ============================================================================
+// Test System
+// ============================================================================
+
+system PhysicalTest {
+    // Allocate initial buffer with verified value
+    val message: *Float = new(42.0)
+    val buffer: *Float = new(0.0)
+    val temp: *Float = new(0.0)
+
+    rule step {
+        // === Test 1: Multiple Borrows (The Diplomat Pattern) ===
+        // message remains ALIVE through all these calls
+        std_io_print(message)  // Should print: 42.000000
+        
+        // Copy message to buffer (both borrowed)
+        std_mem_copy(message, buffer)
+        std_io_print(buffer)   // Should also print: 42.000000
+        
+        // === Test 2: Consumes + Realloc (The Handover Pattern) ===
+        // temp ownership transfers to C
+        std_mem_free(temp)     // Should print: Freeing buffer at 0x...
+        
+        // Now we can safely allocate a new buffer
+        // (old temp was consumed, so no linear overwrite violation)
+        temp = std_mem_alloc(100.0)
+        
+        // The NEW temp is alive, so we can borrow it
+        std_io_print(temp)     // Should print: 0.000000 (zero-initialized)
+        
+        // === Test 3: Math Operations (No Pointers) ===
+        val sqrt_result: Float = std_math_sqrt(42.0)
+        // Pure math - no pointer involvement
+    }
+    
+    // Invariant: All pointers follow linear logic
+    // - message: ALIVE (never moved, only borrowed)
+    // - buffer: ALIVE (never moved, only borrowed)
+    // - temp: ALIVE (reallocated after consume)
+    // (Verified by LinearSemanticPass)
+}

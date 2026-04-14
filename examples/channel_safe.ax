@@ -1,0 +1,25 @@
+// channel_safe.ax
+// Demonstrates CORRECT channel usage with producer/consumer
+// This should PASS verification (no deadlock)
+
+channel Data : Float
+
+system Producer {
+    val value: Float = 1.0
+    
+    rule step {
+        send(Data, value)
+        next(value) = value + 1.0
+    }
+}
+
+system Consumer {
+    val received: Float = 0.0
+    
+    rule step {
+        recv(Data, received)
+        // Process received value
+    }
+}
+
+// This should verify: Producer sends, Consumer receives, no deadlock

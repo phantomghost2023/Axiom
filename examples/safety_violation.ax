@@ -1,0 +1,18 @@
+// safety_violation.ax
+// This program MUST be rejected by RAx.
+// It asserts temp starts at 90 and rises by 5 each step,
+// but claims it is always < 100. This is a provable lie.
+//
+// Base case:  temp=90 < 100  (true)
+// Step:       temp=95 < 100  (true)
+// Step:       temp=100 < 100 (FALSE — inductive step fails)
+//
+// Z3 will find the counter-example and RAx will refuse to compile.
+
+system Overheat {
+    val temp: Int = 90
+    rule step {
+        next(temp) = temp + 5
+    }
+    always(temp < 100)
+}

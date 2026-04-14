@@ -1,0 +1,40 @@
+// pointer_ffi.ax
+// Beta-3 Test: Pointer Ownership in FFI
+//
+// This test demonstrates:
+// 1. borrows() - C gets temporary access, Axiom retains ownership
+// 2. consumes() - C takes ownership, Axiom marks pointer as MOVED
+// 3. Temporal pointer integrity - verify use-after-consume is caught
+
+// --- Borrows: C can read but not free ---
+extern void process_data(data: *Float) borrows(data)
+
+// --- Consumes: C takes ownership ---
+extern void free_buffer(buf: *Float) consumes(buf)
+
+// --- Mixed: Returns a new pointer (Axiom owns it) ---
+extern *Float create_buffer(size: Float)
+
+system PointerTest {
+    val buffer: *Float = new(0.0)
+    val temp: *Float = new(0.0)
+
+    rule step {
+        // Borrows: buffer remains alive after this call
+        process_data(buffer)
+        
+        // We can still use buffer after borrows (Axiom retains ownership)
+        // But we can't reassign it without freeing first!
+        // buffer = new(1.0)  // This would FAIL - overwrite without free
+        
+        // Consumes: buffer ownership transfers to C
+        // After this, buffer is MOVED and cannot be used
+        free_buffer(buffer)
+        
+        // Now we can allocate a new buffer (old one was consumed by C)
+        next(buffer) = new(1.0)  // Safe: old buffer was consumed
+    }
+    
+    // This invariant should hold: buffer is either alive or moved
+    // (Linear logic guarantees no use-after-free)
+}

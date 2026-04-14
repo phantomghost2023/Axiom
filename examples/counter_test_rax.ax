@@ -1,0 +1,12 @@
+// counter_test.ax - Simple test for RAx parser
+
+global val counter: Int = 0
+
+system CounterSystem {
+    val count: Int = 0
+    
+    rule step {
+        next(count) = count + 1
+        next(counter) = counter + 1
+    }
+}

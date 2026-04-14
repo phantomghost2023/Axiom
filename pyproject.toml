@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "axiom-axc"
+version = "0.1.0-alpha.4"
+authors = [
+  { name="Axiom", email="axiom@example.com" },
+]
+description = "Axiom Compiler (axc) - A Self-Synthesizing Causal Logic Engine"
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "z3-solver",
+    "lark",
+    "llvmlite",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[project.scripts]
+axc = "src.axc:main"

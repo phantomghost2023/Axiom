@@ -1,0 +1,9 @@
+// simple_ffi.ax
+extern Float get_value()
+
+system Test {
+    val x = 0.0
+    rule step {
+        x = get_value(x)
+    }
+}

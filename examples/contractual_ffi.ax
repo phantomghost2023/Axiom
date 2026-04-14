@@ -1,0 +1,35 @@
+// contractual_ffi.ax
+// Beta-2 Phase 2: Contractual FFI with ensures clauses
+//
+// This test demonstrates:
+// 1. Empty parameter lists: get_temperature()
+// 2. Return value naming: as temp
+// 3. Ensures contracts: ensures(temp > -273.15)
+// 4. Compiler enforcement of contracts
+
+// Extern with contract: guarantees physical law (absolute zero)
+extern Float get_temperature() as temp
+    ensures(temp >= -273.15)
+
+// Extern with parameter contract
+extern Float scale_value(input: Float) as result
+    requires(input >= 0.0)
+    ensures(result >= 0.0)
+
+system Thermometer {
+    val temp: Float = 0.0
+    val raw_sensor = 1.0
+    val scaled: Float = 0.0
+
+    rule step {
+        // Observation: Import temperature (compiler knows temp >= -273.15)
+        next(temp) = get_temperature()
+        
+        // This should PASS: compiler can prove scaled >= 0
+        // because scale_value requires input >= 0 and ensures result >= 0
+        next(scaled) = scale_value(raw_sensor)
+    }
+    
+    // This invariant SHOULD hold because of the ensures contract
+    always(temp >= -273.15)
+}

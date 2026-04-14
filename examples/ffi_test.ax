@@ -1,0 +1,34 @@
+// ffi_test.ax
+// Beta-2 Test: Foreign Function Interface (FFI)
+//
+// This program demonstrates Axiom calling external C functions
+// using the "Action Model" and "Observation Model."
+//
+// Note: Extern calls are "opaque facts" - the compiler cannot prove
+// what they return, so invariants must account for unknown values.
+
+// --- Action Model: Side-effecting extern functions ---
+extern void print_message(msg: Float)
+extern void log_value(val: Float)
+
+// --- Observation Model: Pure data import ---
+// Note: Uses a trigger parameter (common FFI pattern for parameterless calls)
+extern Float get_sensor_data(trigger: Float)
+
+system SensorMonitor {
+    val reading: Float = 0.0
+    val threshold = 50.0
+    val trigger = 1.0
+
+    rule step {
+        // Observation: Import external fact into logical state
+        // Since get_sensor_data is opaque, reading could be anything
+        reading = get_sensor_data(trigger)
+        
+        // Action: Trigger side effect (doesn't affect logical state)
+        print_message(reading)
+    }
+    
+    // Cannot prove this invariant because get_sensor_data is opaque
+    // always(reading >= 0.0)  // This would FAIL verification
+}

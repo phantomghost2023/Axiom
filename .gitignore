@@ -1,0 +1,173 @@
+# Rust build artifacts
+/target
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+*.egg-info/
+dist/
+
+# Compiled executables (keep in bin/ for distribution)
+/bin/*.exe
+/bin/*.dll
+
+# Test output files
+test_output/
+*.ll
+*.obj
+*.o
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+array_output.txt
+compile_output.txt
+test_output.txt
+
+# ============================================
+# SECURITY: Credentials & Sensitive Data
+# ============================================
+
+# Environment files (may contain secrets)
+.env
+.env.local
+.env.production
+.env.development
+.env.*
+!.env.example
+.env.*.local
+.envrc
+.direnv/
+
+# Credentials and keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.cert
+*.crt
+*.secret
+*.secrets
+credentials.json
+credentials.yml
+credentials.yaml
+service-account*.json
+.pypirc
+pip.conf
+pip.ini
+
+# API keys and tokens
+*api_key*
+*api_secret*
+*api-key*
+*api-secret*
+*access_token*
+*secret_key*
+*secret-key*
+*auth_token*
+*private_key*
+
+# Password files
+*password*
+*passwd*
+*.pwd
+
+# Configuration files with potential secrets
+config.json
+config.yml
+config.yaml
+*.config
+settings.json
+settings.yml
+secrets.json
+secrets.yml
+secrets.yaml
+
+# AWS credentials
+.aws/
+aws_credentials
+aws-keys.json
+
+# Azure credentials
+.azure/
+azureAuth.json
+*.publishsettings
+
+# GCP credentials
+gcloud/
+gcp-credentials.json
+gcp-key.json
+
+# Docker credentials
+.docker/
+config.json
+
+# Kubernetes credentials
+.kube/
+kubeconfig
+kube-config.yaml
+
+# SSH keys
+.ssh/
+*.pub
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+
+# Certificate stores
+*.keystore
+*.truststore
+*.jks
+
+# Database files (may contain sensitive data)
+*.db
+*.sqlite
+*.sqlite3
+*.mdb
+*.accdb
+
+# Backup files (may contain old credentials)
+*.bak
+*.backup
+*.old
+*.orig
+
+# Token caches
+.token
+token.cache
+.msft_tokencache
+
+# Package manager tokens
+.npmrc
+.yarnrc
+.nuget/
+NuGet.config
+
+# IDE credential files
+.vscode/settings.json
+.idea/workspace.xml
+.idea/dataSources.xml
+
+# OS keychain
+.keychain/
+
+# ============================================
+# END SECURITY SECTION
+# ============================================

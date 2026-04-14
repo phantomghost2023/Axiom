@@ -1,0 +1,73 @@
+// std.ax - Axiom Standard Library (Beta-3)
+//
+// This module provides safe FFI wrappers with verified pointer ownership.
+// All extern declarations use borrows/consumes annotations to ensure
+// temporal pointer integrity when calling C functions.
+
+// ============================================================================
+// std.io - Safe I/O Operations
+// ============================================================================
+
+// Print a message to stdout
+// borrows(msg): C can read the string but cannot free it
+// Axiom retains ownership and will garbage-collect via Ghost-Free
+extern void std_io_print(msg: *Float) borrows(msg)
+
+// Read a line from stdin into buffer
+// borrows(buf): C writes to the buffer, Axiom owns it
+// ensures(len >= 0): Guarantee that we read some data
+extern Float std_io_readline(buf: *Float) borrows(buf) as len
+
+// ============================================================================
+// std.mem - Safe Memory Operations
+// ============================================================================
+
+// Copy data from source to destination
+// borrows(src): C reads from source
+// borrows(dst): C writes to destination
+// Both pointers remain owned by Axiom after the call
+extern void std_mem_copy(src: *Float, dst: *Float) borrows(src), borrows(dst)
+
+// Allocate a buffer of given size
+// Returns a new pointer that Axiom owns
+extern *Float std_mem_alloc(size: Float)
+
+// Free a buffer (explicit alternative to Ghost-Free)
+// consumes(buf): Transfer ownership to C for deallocation
+extern void std_mem_free(buf: *Float) consumes(buf)
+
+// ============================================================================
+// std.math - Mathematical Operations
+// ============================================================================
+
+// Compute square root
+// Pure function - no pointer involvement
+extern Float std_math_sqrt(x: Float)
+
+// ============================================================================
+// Usage Example (commented out - for documentation):
+// ============================================================================
+//
+// system MySystem {
+//     val buffer: *Float = new(0.0)
+//     val output: *Float = new(0.0)
+//
+//     rule step {
+//         // Safe: borrows allows repeated use
+//         std_io_print(buffer)
+//         std_io_print(buffer)  // OK: buffer still alive
+//         
+//         // Safe: both src and dst remain alive after copy
+//         std_mem_copy(buffer, output)
+//         
+//         // Safe: output still owned by Axiom
+//         std_io_print(output)
+//         
+//         // Consume: transfer ownership to C for cleanup
+//         std_mem_free(buffer)
+//         // buffer is now MOVED - cannot use it anymore
+//         
+//         // Allocate new buffer (old one was consumed)
+//         next(buffer) = std_mem_alloc(100.0)
+//     }
+// }

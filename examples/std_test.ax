@@ -1,0 +1,46 @@
+// std_test.ax - Test Axiom Standard Library (Beta-3)
+//
+// This test verifies:
+// 1. Multiple borrows calls on same pointer (repeated use)
+// 2. Mixed borrows with multiple parameters
+// 3. Consumes followed by reallocation
+// 4. Standard library FFI wrappers work correctly
+
+// Import standard library FFI declarations
+extern void std_io_print(msg: *Float) borrows(msg)
+extern Float std_io_readline(buf: *Float) borrows(buf) as len
+extern void std_mem_copy(src: *Float, dst: *Float) borrows(src), borrows(dst)
+extern *Float std_mem_alloc(size: Float)
+extern void std_mem_free(buf: *Float) consumes(buf)
+extern Float std_math_sqrt(x: Float)
+
+system StdLibTest {
+    val buffer: *Float = new(0.0)
+    val output: *Float = new(0.0)
+    val data: *Float = new(42.0)
+
+    rule step {
+        // Test 1: Multiple borrows on same pointer
+        // buffer should remain ALIVE after each call
+        std_io_print(buffer)
+        std_io_print(buffer)  // Safe: buffer still owned by Axiom
+        std_io_print(buffer)  // Safe: can borrow unlimited times
+        
+        // Test 2: Multi-parameter borrows
+        // Both src and dst remain alive after copy
+        std_mem_copy(buffer, output)
+        std_io_print(output)  // Safe: output still alive
+        
+        // Test 3: borrows with return value
+        val read_len: Float = std_io_readline(buffer)
+        // buffer is still alive (was borrowed, not consumed)
+        
+        // Test 4: consumes followed by reallocation
+        std_mem_free(data)
+        // data is now MOVED - cannot use it
+        next(data) = std_mem_alloc(100.0)  // Safe: old data was consumed
+        
+        // Test 5: Non-pointer extern (no ownership)
+        val result: Float = std_math_sqrt(read_len)
+    }
+}

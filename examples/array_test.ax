@@ -1,0 +1,27 @@
+// array_test.ax - Beta-4 Test: Verified Collections with Dependent Types
+//
+// This test demonstrates:
+// 1. Sized array declarations: val buffer: *Float[1024]
+// 2. Indexed access: buffer[i]
+// 3. Compile-time bounds verification: Z3 proves 0 <= i < size
+
+system ArrayTest {
+    // Static-sized array (size known at compile-time)
+    val buffer: *Float[1024] = new(0.0)
+    
+    // Index variable (will cycle through buffer)
+    val i: Int = 0
+
+    rule step {
+        // Safe access: i = 0, which is within bounds [0, 1024)
+        // Z3 proves: 0 <= 0 < 1024
+        val first: Float = buffer[0]
+        
+        // Another safe access with variable index
+        // i stays at 0, so it's always in bounds
+        val current: Float = buffer[i]
+    }
+    
+    // Invariant: All array accesses are within bounds
+    // (Verified by bounds checking in solver)
+}

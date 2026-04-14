@@ -1,0 +1,372 @@
+// Generated benchmark file: 50 rules
+// Scale: 50 rules, 1 system, 52 globals
+
+// Global configuration
+global val config_value: Int = 50
+global val threshold: Int = 100
+
+global val result_0: Int = 0
+global val result_1: Int = 0
+global val result_2: Int = 0
+global val result_3: Int = 0
+global val result_4: Int = 0
+global val result_5: Int = 0
+global val result_6: Int = 0
+global val result_7: Int = 0
+global val result_8: Int = 0
+global val result_9: Int = 0
+global val result_10: Int = 0
+global val result_11: Int = 0
+global val result_12: Int = 0
+global val result_13: Int = 0
+global val result_14: Int = 0
+global val result_15: Int = 0
+global val result_16: Int = 0
+global val result_17: Int = 0
+global val result_18: Int = 0
+global val result_19: Int = 0
+global val result_20: Int = 0
+global val result_21: Int = 0
+global val result_22: Int = 0
+global val result_23: Int = 0
+global val result_24: Int = 0
+global val result_25: Int = 0
+global val result_26: Int = 0
+global val result_27: Int = 0
+global val result_28: Int = 0
+global val result_29: Int = 0
+global val result_30: Int = 0
+global val result_31: Int = 0
+global val result_32: Int = 0
+global val result_33: Int = 0
+global val result_34: Int = 0
+global val result_35: Int = 0
+global val result_36: Int = 0
+global val result_37: Int = 0
+global val result_38: Int = 0
+global val result_39: Int = 0
+global val result_40: Int = 0
+global val result_41: Int = 0
+global val result_42: Int = 0
+global val result_43: Int = 0
+global val result_44: Int = 0
+global val result_45: Int = 0
+global val result_46: Int = 0
+global val result_47: Int = 0
+global val result_48: Int = 0
+global val result_49: Int = 0
+
+// ============================================================================
+// Single System with 50 Rules (avoids race conditions)
+// ============================================================================
+
+system BenchmarkSystem {
+    val local_0: Int = 0
+    val local_1: Int = 0
+    val local_2: Int = 0
+    val local_3: Int = 0
+    val local_4: Int = 0
+    val local_5: Int = 0
+    val local_6: Int = 0
+    val local_7: Int = 0
+    val local_8: Int = 0
+    val local_9: Int = 0
+    val local_10: Int = 0
+    val local_11: Int = 0
+    val local_12: Int = 0
+    val local_13: Int = 0
+    val local_14: Int = 0
+    val local_15: Int = 0
+    val local_16: Int = 0
+    val local_17: Int = 0
+    val local_18: Int = 0
+    val local_19: Int = 0
+    val local_20: Int = 0
+    val local_21: Int = 0
+    val local_22: Int = 0
+    val local_23: Int = 0
+    val local_24: Int = 0
+    val local_25: Int = 0
+    val local_26: Int = 0
+    val local_27: Int = 0
+    val local_28: Int = 0
+    val local_29: Int = 0
+    val local_30: Int = 0
+    val local_31: Int = 0
+    val local_32: Int = 0
+    val local_33: Int = 0
+    val local_34: Int = 0
+    val local_35: Int = 0
+    val local_36: Int = 0
+    val local_37: Int = 0
+    val local_38: Int = 0
+    val local_39: Int = 0
+    val local_40: Int = 0
+    val local_41: Int = 0
+    val local_42: Int = 0
+    val local_43: Int = 0
+    val local_44: Int = 0
+    val local_45: Int = 0
+    val local_46: Int = 0
+    val local_47: Int = 0
+    val local_48: Int = 0
+    val local_49: Int = 0
+
+    rule compute_0 {
+        next(local_0) = local_0 + config_value
+        next(result_0) = local_0 + threshold
+    }
+
+    rule compute_1 {
+        next(local_1) = local_1 + config_value
+        next(result_1) = local_1 + threshold
+    }
+
+    rule compute_2 {
+        next(local_2) = local_2 + config_value
+        next(result_2) = local_2 + threshold
+    }
+
+    rule compute_3 {
+        next(local_3) = local_3 + config_value
+        next(result_3) = local_3 + threshold
+    }
+
+    rule compute_4 {
+        next(local_4) = local_4 + config_value
+        next(result_4) = local_4 + threshold
+    }
+
+    rule compute_5 {
+        next(local_5) = local_5 + config_value
+        next(result_5) = local_5 + threshold
+    }
+
+    rule compute_6 {
+        next(local_6) = local_6 + config_value
+        next(result_6) = local_6 + threshold
+    }
+
+    rule compute_7 {
+        next(local_7) = local_7 + config_value
+        next(result_7) = local_7 + threshold
+    }
+
+    rule compute_8 {
+        next(local_8) = local_8 + config_value
+        next(result_8) = local_8 + threshold
+    }
+
+    rule compute_9 {
+        next(local_9) = local_9 + config_value
+        next(result_9) = local_9 + threshold
+    }
+
+    rule compute_10 {
+        next(local_10) = local_10 + config_value
+        next(result_10) = local_10 + threshold
+    }
+
+    rule compute_11 {
+        next(local_11) = local_11 + config_value
+        next(result_11) = local_11 + threshold
+    }
+
+    rule compute_12 {
+        next(local_12) = local_12 + config_value
+        next(result_12) = local_12 + threshold
+    }
+
+    rule compute_13 {
+        next(local_13) = local_13 + config_value
+        next(result_13) = local_13 + threshold
+    }
+
+    rule compute_14 {
+        next(local_14) = local_14 + config_value
+        next(result_14) = local_14 + threshold
+    }
+
+    rule compute_15 {
+        next(local_15) = local_15 + config_value
+        next(result_15) = local_15 + threshold
+    }
+
+    rule compute_16 {
+        next(local_16) = local_16 + config_value
+        next(result_16) = local_16 + threshold
+    }
+
+    rule compute_17 {
+        next(local_17) = local_17 + config_value
+        next(result_17) = local_17 + threshold
+    }
+
+    rule compute_18 {
+        next(local_18) = local_18 + config_value
+        next(result_18) = local_18 + threshold
+    }
+
+    rule compute_19 {
+        next(local_19) = local_19 + config_value
+        next(result_19) = local_19 + threshold
+    }
+
+    rule compute_20 {
+        next(local_20) = local_20 + config_value
+        next(result_20) = local_20 + threshold
+    }
+
+    rule compute_21 {
+        next(local_21) = local_21 + config_value
+        next(result_21) = local_21 + threshold
+    }
+
+    rule compute_22 {
+        next(local_22) = local_22 + config_value
+        next(result_22) = local_22 + threshold
+    }
+
+    rule compute_23 {
+        next(local_23) = local_23 + config_value
+        next(result_23) = local_23 + threshold
+    }
+
+    rule compute_24 {
+        next(local_24) = local_24 + config_value
+        next(result_24) = local_24 + threshold
+    }
+
+    rule compute_25 {
+        next(local_25) = local_25 + config_value
+        next(result_25) = local_25 + threshold
+    }
+
+    rule compute_26 {
+        next(local_26) = local_26 + config_value
+        next(result_26) = local_26 + threshold
+    }
+
+    rule compute_27 {
+        next(local_27) = local_27 + config_value
+        next(result_27) = local_27 + threshold
+    }
+
+    rule compute_28 {
+        next(local_28) = local_28 + config_value
+        next(result_28) = local_28 + threshold
+    }
+
+    rule compute_29 {
+        next(local_29) = local_29 + config_value
+        next(result_29) = local_29 + threshold
+    }
+
+    rule compute_30 {
+        next(local_30) = local_30 + config_value
+        next(result_30) = local_30 + threshold
+    }
+
+    rule compute_31 {
+        next(local_31) = local_31 + config_value
+        next(result_31) = local_31 + threshold
+    }
+
+    rule compute_32 {
+        next(local_32) = local_32 + config_value
+        next(result_32) = local_32 + threshold
+    }
+
+    rule compute_33 {
+        next(local_33) = local_33 + config_value
+        next(result_33) = local_33 + threshold
+    }
+
+    rule compute_34 {
+        next(local_34) = local_34 + config_value
+        next(result_34) = local_34 + threshold
+    }
+
+    rule compute_35 {
+        next(local_35) = local_35 + config_value
+        next(result_35) = local_35 + threshold
+    }
+
+    rule compute_36 {
+        next(local_36) = local_36 + config_value
+        next(result_36) = local_36 + threshold
+    }
+
+    rule compute_37 {
+        next(local_37) = local_37 + config_value
+        next(result_37) = local_37 + threshold
+    }
+
+    rule compute_38 {
+        next(local_38) = local_38 + config_value
+        next(result_38) = local_38 + threshold
+    }
+
+    rule compute_39 {
+        next(local_39) = local_39 + config_value
+        next(result_39) = local_39 + threshold
+    }
+
+    rule compute_40 {
+        next(local_40) = local_40 + config_value
+        next(result_40) = local_40 + threshold
+    }
+
+    rule compute_41 {
+        next(local_41) = local_41 + config_value
+        next(result_41) = local_41 + threshold
+    }
+
+    rule compute_42 {
+        next(local_42) = local_42 + config_value
+        next(result_42) = local_42 + threshold
+    }
+
+    rule compute_43 {
+        next(local_43) = local_43 + config_value
+        next(result_43) = local_43 + threshold
+    }
+
+    rule compute_44 {
+        next(local_44) = local_44 + config_value
+        next(result_44) = local_44 + threshold
+    }
+
+    rule compute_45 {
+        next(local_45) = local_45 + config_value
+        next(result_45) = local_45 + threshold
+    }
+
+    rule compute_46 {
+        next(local_46) = local_46 + config_value
+        next(result_46) = local_46 + threshold
+    }
+
+    rule compute_47 {
+        next(local_47) = local_47 + config_value
+        next(result_47) = local_47 + threshold
+    }
+
+    rule compute_48 {
+        next(local_48) = local_48 + config_value
+        next(result_48) = local_48 + threshold
+    }
+
+    rule compute_49 {
+        next(local_49) = local_49 + config_value
+        next(result_49) = local_49 + threshold
+    }
+
+}
+
+// ============================================================================
+// Global Invariants
+// ============================================================================
+
+always(config_value > 0)
+always(threshold > 0)

@@ -1,0 +1,8 @@
+// paradox.ax
+// This program contains a logical contradiction and should fail compilation.
+
+val x: Int
+assert x = 105
+
+// This limit is impossible given x = 105
+limit x < 100

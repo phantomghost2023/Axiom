@@ -1,0 +1,26 @@
+// global_collision_test.ax - Beta-5 Test: Multi-Writer Collision (Should FAIL)
+//
+// This test demonstrates:
+// 1. Two systems both trying to update the same global variable
+// 2. Z3 should detect this as a race condition
+// 3. Verification should FAIL with collision error
+
+// Global shared state: A counter
+global val counter: Int = 0
+
+system SystemA {
+    rule step {
+        // SystemA tries to update global counter
+        next(counter) = counter + 1
+    }
+}
+
+system SystemB {
+    rule step {
+        // SystemB ALSO tries to update global counter (COLLISION!)
+        next(counter) = counter + 2
+    }
+}
+
+// This should fail due to non-deterministic global update
+always(counter >= 0)

@@ -1,0 +1,24 @@
+// buffer_safe.ax
+// Demonstrates CORRECT array bounds management
+// This should PASS verification
+
+system SafeBuffer {
+    // Array of 5 elements (indices 0-4)
+    val buffer: *Float[5] = new(0.0)
+    
+    // Index with proper bounds management - wraps around
+    val index: Int = 0
+    val next_index: Int = 0
+    
+    rule step {
+        // Write to array
+        buffer[index] = index * 1.5
+        
+        // Compute next index (wrap around at 4)
+        next(next_index) = (index + 1) % 5
+        next(index) = next_index
+    }
+    
+    // This invariant should be provable
+    always(index < 5)
+}

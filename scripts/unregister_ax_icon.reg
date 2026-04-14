@@ -1,0 +1,27 @@
+Windows Registry Editor Version 5.00
+
+; Axiom Source File (.ax and .axiom) Icon Association - UNINSTALL SCRIPT
+; This removes all registry entries for Axiom file associations
+
+; Remove .ax file extension association
+[-HKEY_CLASSES_ROOT\.ax]
+
+; Remove Axiom.SourceFile file type definition
+[-HKEY_CLASSES_ROOT\Axiom.SourceFile]
+
+; Remove .axiom file extension association
+[-HKEY_CLASSES_ROOT\.axiom]
+
+; ==========================================
+; Instructions:
+; ==========================================
+; 1. Double-click this file to remove Axiom file associations
+; 2. Click "Yes" when prompted by Windows
+; 3. Click "OK" to confirm
+; 4. Restart Windows Explorer or run: ie4uinit.exe -show
+;
+; This will:
+; - Remove the custom icon for .ax and .axiom files
+; - Remove the default editor association
+; - Remove the context menu entries
+; - Return files to their default Windows icons

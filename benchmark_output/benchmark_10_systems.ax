@@ -1,0 +1,92 @@
+// Generated benchmark file: 10 rules
+// Scale: 10 rules, 1 system, 12 globals
+
+// Global configuration
+global val config_value: Int = 10
+global val threshold: Int = 100
+
+global val result_0: Int = 0
+global val result_1: Int = 0
+global val result_2: Int = 0
+global val result_3: Int = 0
+global val result_4: Int = 0
+global val result_5: Int = 0
+global val result_6: Int = 0
+global val result_7: Int = 0
+global val result_8: Int = 0
+global val result_9: Int = 0
+
+// ============================================================================
+// Single System with 10 Rules (avoids race conditions)
+// ============================================================================
+
+system BenchmarkSystem {
+    val local_0: Int = 0
+    val local_1: Int = 0
+    val local_2: Int = 0
+    val local_3: Int = 0
+    val local_4: Int = 0
+    val local_5: Int = 0
+    val local_6: Int = 0
+    val local_7: Int = 0
+    val local_8: Int = 0
+    val local_9: Int = 0
+
+    rule compute_0 {
+        next(local_0) = local_0 + config_value
+        next(result_0) = local_0 + threshold
+    }
+
+    rule compute_1 {
+        next(local_1) = local_1 + config_value
+        next(result_1) = local_1 + threshold
+    }
+
+    rule compute_2 {
+        next(local_2) = local_2 + config_value
+        next(result_2) = local_2 + threshold
+    }
+
+    rule compute_3 {
+        next(local_3) = local_3 + config_value
+        next(result_3) = local_3 + threshold
+    }
+
+    rule compute_4 {
+        next(local_4) = local_4 + config_value
+        next(result_4) = local_4 + threshold
+    }
+
+    rule compute_5 {
+        next(local_5) = local_5 + config_value
+        next(result_5) = local_5 + threshold
+    }
+
+    rule compute_6 {
+        next(local_6) = local_6 + config_value
+        next(result_6) = local_6 + threshold
+    }
+
+    rule compute_7 {
+        next(local_7) = local_7 + config_value
+        next(result_7) = local_7 + threshold
+    }
+
+    rule compute_8 {
+        next(local_8) = local_8 + config_value
+        next(result_8) = local_8 + threshold
+    }
+
+    rule compute_9 {
+        next(local_9) = local_9 + config_value
+        next(result_9) = local_9 + threshold
+    }
+
+}
+
+// ============================================================================
+// Global Invariants
+// ============================================================================
+
+always(config_value > 0)
+always(threshold > 0)

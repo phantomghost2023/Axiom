@@ -1,0 +1,20 @@
+channel PingPong : Float
+
+system Ping {
+    val x = 0.0
+    rule step {
+        next(x) = x + 1.0
+        send(PingPong, x)
+    }
+    always(x >= 0.0)
+}
+
+system Pong {
+    val received_val = 0.0
+    rule step {
+        recv(PingPong, received_val)
+        // Pong shouldn't receive anything less than 1.0 since Ping starts at 0 and increments before sending.
+        // Wait, is it guaranteed Ping incremented? Yes, they step together synchronously.
+    }
+    always(received_val >= 0.0)
+}

@@ -1,0 +1,57 @@
+// Generated benchmark file: 5 rules
+// Scale: 5 rules, 1 system, 7 globals
+
+// Global configuration
+global val config_value: Int = 5
+global val threshold: Int = 100
+
+global val result_0: Int = 0
+global val result_1: Int = 0
+global val result_2: Int = 0
+global val result_3: Int = 0
+global val result_4: Int = 0
+
+// ============================================================================
+// Single System with 5 Rules (avoids race conditions)
+// ============================================================================
+
+system BenchmarkSystem {
+    val local_0: Int = 0
+    val local_1: Int = 0
+    val local_2: Int = 0
+    val local_3: Int = 0
+    val local_4: Int = 0
+
+    rule compute_0 {
+        next(local_0) = local_0 + config_value
+        next(result_0) = local_0 + threshold
+    }
+
+    rule compute_1 {
+        next(local_1) = local_1 + config_value
+        next(result_1) = local_1 + threshold
+    }
+
+    rule compute_2 {
+        next(local_2) = local_2 + config_value
+        next(result_2) = local_2 + threshold
+    }
+
+    rule compute_3 {
+        next(local_3) = local_3 + config_value
+        next(result_3) = local_3 + threshold
+    }
+
+    rule compute_4 {
+        next(local_4) = local_4 + config_value
+        next(result_4) = local_4 + threshold
+    }
+
+}
+
+// ============================================================================
+// Global Invariants
+// ============================================================================
+
+always(config_value > 0)
+always(threshold > 0)

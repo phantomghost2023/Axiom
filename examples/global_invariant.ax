@@ -1,0 +1,38 @@
+// global_invariant.ax - Beta-5 Test: Global Shared State & Atomic Transitions
+//
+// This test demonstrates:
+// 1. Global variables shared across systems
+// 2. Atomic transitions (only one system updates per timestep)
+// 3. Global invariants (shared state properties)
+
+// Global shared state (readable by all systems, writable by atomic proposal)
+global val shared_counter: Int = 0
+
+system CounterA {
+    val local_a: Int = 0
+
+    rule step {
+        // Read global state
+        val current: Int = shared_counter
+        
+        // Propose update to global (atomic transition)
+        next(local_a) = local_a + 1
+        next(shared_counter) = shared_counter + 1
+    }
+}
+
+system ObserverB {
+    val local_b: Int = 0
+
+    rule step {
+        // Read global state (read-only access)
+        val current: Int = shared_counter
+        
+        // This system does NOT update shared_counter
+        // Only CounterA updates it (ensures atomic transition)
+        next(local_b) = local_b + 1
+    }
+}
+
+// Global invariant: shared_counter is always non-negative
+always(shared_counter >= 0)

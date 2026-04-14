@@ -1,0 +1,16 @@
+// safety_guard.ax
+// Axiom PoC: Demonstrates basic constraint assertion and limit enforcement.
+
+// 1. Define a Fact (immutable primitive)
+val core_temp: Int
+
+// 2. Assert a Truth
+assert core_temp = 95
+
+// 3. Define a Constraint (Mandatory state)
+// The compiler/solver must verify that core_temp < 100 is SATISFIED
+limit core_temp < 100
+
+// 4. Rule-based inference (Optional for first PoC)
+// is_safe(T) :- T < 100.
+// check is_safe(core_temp)

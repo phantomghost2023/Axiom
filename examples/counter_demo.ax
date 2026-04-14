@@ -1,0 +1,13 @@
+// counter_demo.ax - Demonstrate native execution with printf runtime
+// printf is auto-injected by the compiler
+
+global val counter: Int = 0
+
+system CounterSystem {
+    val count: Int = 0
+    
+    rule step {
+        next(count) = count + 1
+        next(counter) = counter + 1
+    }
+}

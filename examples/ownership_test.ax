@@ -1,0 +1,22 @@
+// ownership_test.ax - Test RAx semantic analysis for linear ownership
+
+// This test demonstrates the borrow checker catching ownership violations
+
+system OwnershipTest {
+    // Declare a pointer - this is a linear fact
+    val ptr: *Float = new(0.0)
+    
+    rule test_use_after_free {
+        // This should trigger a use-after-free error:
+        // ptr is used after being "sent" (conceptually moved)
+        // In a real scenario with channels, this would be:
+        // send(Channel, ptr)
+        // next(x) = ptr  // ERROR: ptr was already moved!
+        
+        // For now, let's test pointer overwrite detection
+        val ptr2: *Float = new(1.0)
+        
+        // This should be safe - ptr2 is being allocated fresh
+        next(ptr2) = new(2.0)
+    }
+}

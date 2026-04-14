@@ -1,0 +1,18 @@
+// safety_proof.ax - Correct code with provable invariant
+// This program maintains count >= 0 and Z3 should prove it
+// The invariant is actually true, so compilation should succeed!
+
+system SafeCounter {
+    val count: Int = 0
+    
+    // CORRECT: This rule only increments, never goes negative
+    rule step {
+        next(count) = count + 1
+    }
+    
+    // INVARIANT: count is always non-negative
+    // This is TRUE because we start at 0 and only increment
+    rule verify {
+        always(count >= 0)
+    }
+}

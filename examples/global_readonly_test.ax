@@ -1,0 +1,37 @@
+// global_readonly_test.ax - Beta-5 Test: Global Read-Only Access
+//
+// This test demonstrates:
+// 1. Global shared state (constant)
+// 2. Multiple systems reading global state
+// 3. Global invariant on constant value
+
+// Global shared state: A constant threshold
+global val threshold: Int = 100
+
+system MonitorA {
+    val local_val: Int = 50
+
+    rule step {
+        // Read global threshold (read-only)
+        val current_threshold: Int = threshold
+        
+        // Update local state based on threshold
+        next(local_val) = local_val + 1
+    }
+}
+
+system MonitorB {
+    val local_val: Int = 75
+
+    rule step {
+        // Read global threshold (read-only)
+        val current_threshold: Int = threshold
+        
+        // Update local state
+        next(local_val) = local_val + 2
+    }
+}
+
+// INVARIANT: Threshold never changes (it's constant)
+// Z3 must prove: threshold >= 100 for all timesteps
+always(threshold >= 100)

@@ -1,0 +1,40 @@
+Windows Registry Editor Version 5.00
+
+; Axiom Source File (.ax and .axiom) Icon Association
+; This registers .ax and .axiom file extensions with custom icons
+; Optimized for VS Code as default editor
+
+; ==========================================
+; .ax File Extension
+; ==========================================
+
+; Define the file type description
+[HKEY_CLASSES_ROOT\.ax]
+@="Axiom.SourceFile"
+
+[HKEY_CLASSES_ROOT\Axiom.SourceFile]
+@="Axiom Source File"
+
+; Set the default icon for .ax files
+[HKEY_CLASSES_ROOT\Axiom.SourceFile\DefaultIcon]
+@="C:\\Users\\bainb\\Desktop\\Coding\\My Programming Languages\\Axiom\\assets\\icons\\AXIOM ICON.ico,0"
+
+; Open with VS Code (change path if needed)
+[HKEY_CLASSES_ROOT\Axiom.SourceFile\shell\open\command]
+@="\"C:\\Users\\bainb\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe\" \"%1\""
+
+; Add "Edit with Axiom" context menu
+[HKEY_CLASSES_ROOT\Axiom.SourceFile\shell\edit]
+@="&Edit with Axiom Compiler"
+
+[HKEY_CLASSES_ROOT\Axiom.SourceFile\shell\edit\command]
+@="\"C:\\Users\\bainb\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe\" \"%1\""
+
+; ==========================================
+; .axiom File Extension (Optional Alternative)
+; ==========================================
+
+[HKEY_CLASSES_ROOT\.axiom]
+@="Axiom.SourceFile"
+
+; Note: .axiom files will use the same icon and editor as .ax files

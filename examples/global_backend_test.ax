@@ -1,0 +1,24 @@
+// global_backend_test.ax - Beta-5 Test: Backend Atomic Operations
+//
+// This test verifies that the backend generates:
+// 1. Global variable declarations in LLVM data section
+// 2. Atomic load operations for reading globals
+// 3. Atomic update operations (atomicrmw) for writing globals
+
+// Global shared counter
+global val counter: Int = 0
+
+system CounterSystem {
+    val local_count: Int = 0
+    
+    rule step {
+        // Read global (load from global)
+        val current: Int = counter
+        
+        // Update local based on global
+        next(local_count) = local_count + 1
+        
+        // Update global (atomicrmw add)
+        next(counter) = counter + 1
+    }
+}

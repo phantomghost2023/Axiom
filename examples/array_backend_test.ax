@@ -1,0 +1,33 @@
+// array_backend_test.ax - Beta-4 Test: Array Backend Code Generation
+//
+// This test demonstrates:
+// 1. Sized array allocation: val buffer: *Float[8] = new(0.0)
+// 2. Array access via GEP: buffer[0], buffer[i]
+// 3. FFI integration: printing array elements
+// 4. Ghost-free: automatic cleanup of entire array
+
+extern void std_io_print(msg: *Float) as print borrows(msg)
+extern Float std_math_sqrt(x: Float) as sqrt
+
+system ArrayBackendTest {
+    // Static-sized array (8 elements)
+    // Backend will emit: malloc(8 * 8) = malloc(64)
+    val buffer: *Float[8] = new(0.0)
+    
+    // Index for iteration
+    val i: Int = 0
+
+    rule step {
+        // Access first element and print it
+        // This forces the compiler to generate GEP code
+        std_io_print(buffer)
+        
+        // Access with variable index
+        val current: Float = buffer[i]
+        
+        // Use the value (prevent optimizer from removing it)
+        // We can't print 'current' directly (it's a Float, not *Float)
+        // But the fact that we read it prevents dead-code elimination
+        next(i) = i + 1
+    }
+}

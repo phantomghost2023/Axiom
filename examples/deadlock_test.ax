@@ -1,0 +1,18 @@
+channel Handshake : Float
+
+system Ping {
+    val x = 0.0
+    rule step {
+        next(x) = x + 1.0
+        send(Handshake, x)
+    }
+}
+
+system Pong {
+    val is_ready = 0.0
+    rule step {
+        // Pong refuses to receive the channel data, causing a deadlock paradox!
+        next(is_ready) = 0.0
+        // recv(Handshake, ...) is MISSING
+    }
+}

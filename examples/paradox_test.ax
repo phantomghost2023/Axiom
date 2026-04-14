@@ -1,0 +1,9 @@
+system Overheat {
+    val temp = 90
+    rule step {
+        next(temp) = temp + 5
+    }
+    // Base Case holds: 90 < 100
+    // Inductive Step FAILS: If temp = 98 (holds), then next(temp) = 103 (violates)
+    always(temp < 100)
+}

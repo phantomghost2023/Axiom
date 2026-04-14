@@ -1,0 +1,30 @@
+[package]
+name = "axiom_rust"
+version = "0.1.0-gamma.2"
+edition = "2021"
+authors = ["Axiom Team"]
+description = "Gamma-2: Rust Axiom compiler — IR-Text backend + real Z3 verification"
+
+[features]
+default = []
+# Enable real Z3 verification (requires LIBCLANG_PATH set)
+z3 = ["dep:z3"]
+
+[dependencies]
+logos     = "0.14"
+thiserror = "1.0"
+anyhow    = "1.0"
+rayon     = "1.8"
+clap      = { version = "4.4", features = ["derive"] }
+
+# Z3 SMT solver — enabled via --features z3
+# Requires: set LIBCLANG_PATH=C:\msys64\mingw64\bin
+z3 = { version = "0.12", optional = true }
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+
+[profile.release]
+opt-level        = 3
+lto              = true
+codegen-units    = 1

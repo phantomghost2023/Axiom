@@ -1,0 +1,17 @@
+// safe_reassign.ax
+// Beta-1 Test: Proper pointer stewardship
+// 
+// This program demonstrates the CORRECT pattern:
+// explicitly freeing the old pointer before reassignment.
+//
+// Expected: PASS (verification succeeds)
+
+system SafeReassign {
+    val p: *Float = new(0.0)  // Initial allocation
+
+    rule step {
+        // Correct pattern: free old pointer before creating new one
+        free(p)
+        p = new(1.0)  // Now this is safe - old reality was properly disposed
+    }
+}

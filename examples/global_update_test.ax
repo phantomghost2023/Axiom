@@ -1,0 +1,40 @@
+// global_update_test.ax - Beta-5 Test: Single-Writer Global Update
+//
+// This test demonstrates:
+// 1. Global shared state (counter)
+// 2. Single system proposing global update: next(counter) = counter + 1
+// 3. Global invariant: counter is always non-negative
+
+// Global shared state: A monotonically increasing counter
+global val counter: Int = 0
+
+system CounterUpdater {
+    val local_count: Int = 0
+
+    rule step {
+        // Read global state
+        val current: Int = counter
+        
+        // Update local state
+        next(local_count) = local_count + 1
+        
+        // Propose global update (single writer)
+        next(counter) = counter + 1
+    }
+}
+
+system CounterObserver {
+    val observations: Int = 0
+
+    rule step {
+        // Read global state (read-only access)
+        val current: Int = counter
+        
+        // Track observations (local state only, no global update)
+        next(observations) = observations + 1
+    }
+}
+
+// INVARIANT: Counter is always non-negative
+// Z3 must prove: counter >= 0 for all timesteps
+always(counter >= 0)

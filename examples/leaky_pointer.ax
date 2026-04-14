@@ -1,0 +1,21 @@
+// leaky_pointer.ax
+// Beta-1 Test: The "Leak Paradox"
+// 
+// This program allocates a pointer in a system val,
+// then overwrites it in a rule without freeing or transferring
+// the old allocation. This is a logical contradiction:
+// asserting reality exists (new) then acting as if it doesn't.
+//
+// Expected: VERIFICATION ERROR
+// "[VERIFICATION ERROR] Linear Fact 'p' overwritten without transfer or deallocation"
+
+system Leak {
+    val p: *Float = new(0.0)  // Initialized at system scope
+
+    rule step {
+        // Here, we allocate a NEW pointer every tick
+        // but we never free the OLD one or send it!
+        // This should FAIL verification.
+        p = new(1.0) 
+    }
+}

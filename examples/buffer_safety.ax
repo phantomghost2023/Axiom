@@ -1,0 +1,24 @@
+// buffer_safety.ax
+// Demonstrates array bounds verification with Z3 Array Theory
+// This should FAIL verification because index can exceed bounds
+
+system BufferOverflow {
+    // Array of 5 elements (indices 0-4)
+    val buffer: *Float[5] = new(0.0)
+    
+    // Index that increments without bounds checking
+    val index: Int = 0
+    
+    rule step {
+        // Increment index each step
+        next(index) = index + 1
+        
+        // Write to array (should fail when index >= 5)
+        buffer[index] = 42.0
+    }
+    
+    // This should be automatically verified by compiler:
+    // always(0 <= index && index < 5)
+    // But we'll make it explicit to see the violation
+    always(index < 5)
+}

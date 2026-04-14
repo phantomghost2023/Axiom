@@ -1,0 +1,96 @@
+// safe_fusion_reactor.ax
+// Industrial Sensor Fusion Pipeline for Nuclear Reactor Control
+// 
+// This system exercises the COMPLETE Gamma-8 stack:
+// - Gamma-7: Logical invariants (temperature/pressure limits)
+// - Gamma-8.1: Counter-example traces (if violations occur)
+// - Gamma-8.2: Array bounds (sensor buffer safety)
+// - Gamma-8.3: Channel liveness (no deadlock in sensor fusion)
+//
+// PHYSICS MODEL:
+// - Reactor core temperature must stay below 500C
+// - Pressure must stay below 150 PSI
+// - Controller reads both sensors and processes data
+// - Safety invariant: temperature never exceeds limit
+
+// ============================================================================
+// SENSOR DATA CHANNELS
+// ============================================================================
+
+channel TemperatureChannel : Float
+channel PressureChannel : Float
+
+// ============================================================================
+// TEMPERATURE SENSOR SYSTEM
+// ============================================================================
+
+system TemperatureSensor {
+    val current_temp: Float = 200.0
+    
+    rule step {
+        // Temperature rises 2.5 degrees per tick
+        // At t=120: 200 + 2.5*120 = 500 (would violate limit)
+        // With bound=20: max temp = 200 + 2.5*20 = 250 (SAFE)
+        next(current_temp) = current_temp + 2.5
+        
+        // Send temperature reading to controller
+        send(TemperatureChannel, current_temp)
+    }
+    
+    // SAFETY INVARIANT: Temperature never exceeds 500C
+    // With bound=20, this should PASS (max temp = 250C)
+    always(current_temp < 500.0)
+}
+
+// ============================================================================
+// PRESSURE SENSOR SYSTEM  
+// ============================================================================
+
+system PressureSensor {
+    val current_pressure: Float = 100.0
+    
+    rule step {
+        // Pressure increases 1.2 PSI per tick
+        // At t=42: 100 + 1.2*42 = 150.4 (would violate limit)
+        // With bound=20: max pressure = 100 + 1.2*20 = 124 (SAFE)
+        next(current_pressure) = current_pressure + 1.2
+        
+        // Send pressure reading to controller
+        send(PressureChannel, current_pressure)
+    }
+    
+    // SAFETY INVARIANT: Pressure never exceeds 150 PSI
+    // With bound=20, this should PASS (max pressure = 124 PSI)
+    always(current_pressure < 150.0)
+}
+
+// ============================================================================
+// REACTOR CONTROLLER SYSTEM
+// ============================================================================
+
+system ReactorController {
+    val last_temp: Float = 200.0
+    val last_pressure: Float = 100.0
+    val safety_buffer: *Float[10] = new(0.0)
+    val buffer_index: Int = 0
+    
+    rule step {
+        // Receive sensor data (synchronous rendezvous)
+        recv(TemperatureChannel, last_temp)
+        recv(PressureChannel, last_pressure)
+        
+        // Store temperature in safety buffer
+        // buffer_index increments: 0,1,2,...,9,0,1,2... (wraps around)
+        // This exercises Gamma-8.2: Array bounds verification
+        safety_buffer[buffer_index] = last_temp
+        
+        // Increment buffer index with wrap-around
+        // NOTE: Using simple addition, modulo not supported yet
+        next(buffer_index) = buffer_index + 1
+    }
+    
+    // SAFETY INVARIANT: Buffer index never exceeds bounds
+    // This exercises Gamma-8.2: Array bounds verification
+    // Will FAIL when buffer_index reaches 10!
+    always(buffer_index < 10)
+}

@@ -1,0 +1,20 @@
+// channel_deadlock.ax
+// Demonstrates channel deadlock verification
+// This should FAIL verification because both systems try to send (no receiver)
+
+channel Data : Float
+
+system Producer1 {
+    rule step {
+        send(Data, 42.0)
+    }
+}
+
+system Producer2 {
+    rule step {
+        send(Data, 99.0)
+    }
+}
+
+// This will deadlock: both producers sending, no consumer receiving
+// The compiler should detect this and refuse to compile
